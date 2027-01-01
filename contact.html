@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Collaboration | Ajay Singh</title>
+  <style>
+    :root {
+      --bg: #050912;
+      --surface: rgba(12, 20, 36, 0.85);
+      --border: rgba(56, 189, 248, 0.22);
+      --border-bright: rgba(56, 189, 248, 0.52);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --teal: #2dd4bf;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--teal);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 9, 18, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 0.42rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    nav a.active {
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    main {
+      max-width: 1150px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3.5rem;
+      flex: 1;
+    }
+
+    .page-header {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.15rem;
+    }
+
+    .page-tag {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--teal);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .page-header h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 0 12px 12px 0;
+      padding: 1.75rem 1.9rem;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-label {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-line {
+      font-size: 1.02rem;
+      color: #ffffff;
+      margin-bottom: 1.4rem;
+    }
+
+    .contact-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .collab-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .collab-header {
+      margin-bottom: 0.95rem;
+    }
+
+    .collab-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .collab-header p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .form-frame-wrap {
+      width: 100%;
+      height: 235px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: #ffffff;
+      position: relative;
+    }
+
+    .google-form-iframe {
+      width: 125%;
+      height: 310px;
+      border: none;
+      display: block;
+      transform: scale(0.8);
+      transform-origin: 0 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(5, 9, 18, 0.95);
+      padding: 1.4rem 1.5rem;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: auto;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-frame-wrap {
+        height: 260px;
+      }
+      .google-form-iframe {
+        height: 340px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand"><span class="status-dot"></span>AJAY_SINGH</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">OVERVIEW</a></li>
+          <li><a href="experience.html">EXPERIENCE</a></li>
+          <li><a href="projects.html">SYSTEMS</a></li>
+          <li><a href="skills.html">CAPABILITIES</a></li>
+          <li><a href="credentials.html">CREDENTIALS</a></li>
+          <li><a href="contact.html" class="active">CONTACT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="page-tag">Laboratory Correspondence &amp; Research Collaboration</div>
+      <h1>Contact</h1>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-box">
+        <div class="contact-label">Laboratory Address</div>
+        <div class="contact-line">
+          JC BOSS BLOCK, Electrical Engineering Department, IIT Ropar, Rupnagar, Punjab - 140001
+        </div>
+
+        <div class="contact-label">Email Address</div>
+        <div class="contact-line">
+          <a href="mailto:ajaysingh818161@gmail.com">ajaysingh818161@gmail.com</a>
+        </div>
+
+        <div class="contact-label">Phone &amp; Profiles</div>
+        <div class="contact-line" style="font-family: var(--mono); font-size: 0.95rem;">
+          +91-9352460414 &nbsp;&bull;&nbsp;
+          <a href="https://sites.google.com/iitrpr.ac.in/ashwani-sharma/team-members?authuser=0" target="_blank" rel="noopener noreferrer">AMR Lab IIT Ropar</a> &nbsp;&bull;&nbsp;
+          <a href="https://www.linkedin.com/in/ajay-singh-62524a201" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="collab-box">
+        <div class="collab-header">
+          <h2>Research &amp; Hardware Collaboration Form</h2>
+          <p>Interested in collaborating on semiconductor fabrication, multilayer PCB/RF hardware design, or joint research? Fill out the form below.</p>
+        </div>
+
+        <div class="form-frame-wrap">
+          <iframe
+            class="google-form-iframe"
+            src="https://docs.google.com/forms/d/e/1FAIpQLSeMXq82JV8U2j-U_gAdeaLIhguQkFW6alP8kQnBcJE4KodlaA/viewform?embedded=true"
+            title="Collaboration Form - Ajay Singh"
+            loading="lazy">
+            Loading&hellip;
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>AJAY SINGH &bull; AMR LAB, IIT ROPAR &bull; </span>
+    <a href="mailto:ajaysingh818161@gmail.com">ajaysingh818161@gmail.com</a>
+  </footer>
+</body>
+</html>
